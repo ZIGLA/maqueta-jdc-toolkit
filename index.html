@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toolkit para organizaciones sociales · Maqueta</title>
+<style>
+/* Paleta aproximada a la identidad de JDC (jdc.org no se pudo leer automáticamente).
+   Se ajusta toda desde estas variables. */
+:root{
+  --navy:#0A2540; --blue:#0F5FA8; --sky:#EEF5FB; --accent:#E8792B; --accent-soft:#FDF0E6;
+  --ink:#1F2A37; --muted:#6B7A8A; --line:#E3E9EF; --bg:#FFFFFF; --ok:#2E8B57; --ok-soft:#E8F5EE;
+  --ia:#5B3FD1; --ia-soft:#F1EEFC;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#E6ECF2;color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--navy);line-height:1.2}
+.tag{max-width:1080px;margin:12px auto 0;padding:0 16px;font-size:12.5px;color:#5A6B7C}
+.tag b{background:var(--accent);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;margin-right:6px}
+
+/* Marco de navegador */
+.browser{max-width:1080px;margin:8px auto 28px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(10,37,64,.18)}
+.chrome{background:#EEF2F6;padding:9px 14px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #DCE3EA}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block;background:#F26B5E}.dots i:nth-child(2){background:#F6BE4F}.dots i:nth-child(3){background:#61C554}
+.url{flex:1;background:#fff;border-radius:999px;padding:5px 14px;font-size:12.5px;color:#4A5B6C;display:flex;gap:7px;align-items:center;min-width:0}
+.url span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.url em{font-style:normal;color:#8696A7}.url b{font-weight:500;color:var(--ink)}
+
+/* Sitio */
+.site{min-height:620px;position:relative}
+header.top{display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:10px;align-items:center;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+.logo .m{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px;letter-spacing:.4px}
+.logo b{display:block;color:var(--navy);font-size:15px;line-height:1.1}.logo small{color:var(--muted);font-size:12px}
+.reg{margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;color:var(--muted);font-size:13px;display:flex;gap:7px;align-items:center}
+.reg:hover{border-color:#B9CDE2;color:var(--blue)}
+.reg i{font-style:normal;background:var(--sky);color:var(--blue);border-radius:999px;padding:0 7px;font-size:12px;font-weight:700}
+.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+main{padding:30px 28px 36px;max-width:900px;margin:0 auto}
+.view{display:none}.view.show{display:block}
+
+/* Camino (home) */
+.hero{text-align:center;max-width:620px;margin:6px auto 34px}
+.hero h1{font-size:28px}.hero p{color:var(--muted);margin-top:10px;font-size:16px}
+.chipline{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:12.5px;color:var(--muted);background:var(--sky);border-radius:999px;padding:4px 12px}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.route:before{content:"";position:absolute;left:12.5%;right:12.5%;top:30px;border-top:2px dashed #C6D3E0}
+.route li{position:relative;text-align:center;padding:0 10px;cursor:pointer}
+.route .node{width:60px;height:60px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#fff;border:2px solid #C6D3E0;color:#7A8CA0;font-size:24px;position:relative;z-index:1;transition:.2s}
+.route li:hover .node{border-color:var(--blue);color:var(--blue)}
+.route li.now .node{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 7px rgba(15,95,168,.14)}
+.route li.done .node{background:var(--ok);border-color:var(--ok);color:#fff}
+.route small{display:block;margin-top:12px;font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:600}
+.route h3{font-size:16px;margin-top:2px}
+.route p{font-size:13px;color:var(--muted);margin-top:6px}
+.route .st{display:inline-block;margin-top:9px;font-size:12px;border-radius:999px;padding:1px 10px;background:#EEF2F6;color:#6B7A8A}
+.route li.now .st{background:var(--sky);color:var(--blue)}.route li.done .st{background:var(--ok-soft);color:var(--ok)}
+.cta{text-align:center;margin-top:34px}
+.how{display:flex;justify-content:center;gap:26px;margin-top:34px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.how span{display:flex;gap:7px;align-items:center}.how .ico{color:var(--ia)}
+
+/* Barra de camino compacta */
+.mini{margin-bottom:26px}
+.mini .route:before{top:15px;left:12.5%;right:12.5%;border-top-width:2px}
+.mini .node{width:30px;height:30px;font-size:15px;border-width:2px}
+.mini li.now .node{box-shadow:0 0 0 4px rgba(15,95,168,.14)}
+.mini small{display:none}.mini h3{font-size:13px;margin-top:6px;font-weight:600}.mini p,.mini .st{display:none}
+.mini li{padding:0 4px}
+
+/* Contenido de cada paso */
+.step-h{margin-bottom:20px}
+.step-h small{color:var(--blue);font-weight:700;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+.step-h h2{font-size:24px;margin-top:3px}.step-h p{color:var(--muted);margin-top:6px}
+.blk{margin-top:22px}
+.blk>label,.lbl{display:block;font-weight:600;color:var(--navy);margin-bottom:7px;font-size:14px}
+textarea,input[type=text],select{width:100%;border:1px solid #D4DEE8;border-radius:10px;padding:10px 12px;background:#fff}
+textarea{resize:vertical;min-height:72px}
+:focus-visible{outline:2px solid #8DB8E3;outline-offset:1px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{filter:brightness(.93)}.btn.ia{background:var(--ia)}.btn.ghost{background:none;color:var(--blue);padding:10px 12px}.btn.ghost:hover{background:var(--sky);filter:none}
+.btn.out{background:#fff;color:var(--blue);border:1px solid #BFD2E5}.btn[disabled]{opacity:.5;cursor:default}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.ai{display:flex;gap:10px;align-items:flex-start;background:var(--ia-soft);color:#33268A;border-radius:14px;padding:11px 14px;font-size:14px;margin-top:10px}
+.ai .ico{color:var(--ia);margin-top:3px;font-size:16px}
+.ai.load{align-items:center}
+.dt{display:inline-flex;gap:4px}.dt i{width:6px;height:6px;border-radius:50%;background:var(--ia);animation:b 1s infinite}.dt i:nth-child(2){animation-delay:.15s}.dt i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.qa{margin-top:12px}.qa textarea{min-height:48px;margin-top:6px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600;background:var(--ia-soft);color:var(--ia);vertical-align:middle}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.q{background:var(--accent-soft);color:#B24F0A}
+
+/* Árbol y teoría de cambio, versión simple */
+.tree{display:grid;gap:8px;text-align:center}
+.tree .lvl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tree .n{padding:8px 13px;border-radius:10px;font-size:13.5px;background:#FDEEEE;max-width:260px}
+.tree .n.c{background:var(--navy);color:#fff;font-weight:600;max-width:440px;padding:11px 16px}
+.tree .n.k{background:#FFF3DC}
+.tree .ar{color:#9DB0C3;line-height:1}
+.tree .cap{font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chain div{background:var(--sky);border-radius:12px;padding:11px 12px;font-size:13.5px;position:relative}
+.chain div:not(:last-child):after{content:"›";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:#7FA4C9;font-size:20px}
+.chain b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--blue);margin-bottom:3px}
+.chain .f{background:var(--navy);color:#fff}.chain .f b{color:#F5B98B}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+[contenteditable]{border-radius:6px;outline-offset:2px}[contenteditable]:hover{background:rgba(15,95,168,.06)}.f [contenteditable]:hover,.c[contenteditable]:hover{background:rgba(255,255,255,.12)}
+
+/* Indicadores */
+.ind{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;display:flex;gap:14px;align-items:flex-start}
+.ind.valid{border-color:#BFE0CE;background:#FAFDFB}
+.ind .tx{flex:1;min-width:0}
+.ind small{color:var(--muted);font-size:12.5px}
+.ind h3{font-size:15px;font-weight:600;margin:2px 0 6px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.meta span{background:#F2F5F8;border-radius:999px;padding:1px 10px;font-size:12.5px;color:#4A5B6C}
+.more{display:none;margin-top:10px;font-size:13.5px;border-top:1px dashed var(--line);padding-top:9px}
+.more.on{display:block}.more p+p{margin-top:4px}
+.lnk{background:none;border:0;color:var(--blue);cursor:pointer;padding:0;font-size:13px;margin-top:8px}
+.bl{background:var(--accent-soft);color:#B24F0A;border-radius:6px;padding:0 7px;font-size:12px;font-weight:600}
+
+/* Ficha */
+.fr{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.fr>b{color:var(--navy);font-size:14px;padding-top:3px}
+.fr .v{min-height:24px;padding:3px 6px;margin:-3px -6px}
+.fr.ask{background:var(--accent-soft);border-radius:12px;border-bottom:0;padding:12px;margin:6px 0}
+.fr.ask .qt{font-size:13.5px;color:#8A4A12;margin-bottom:6px}
+.fr.ask input{background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid #BFD2E5;background:var(--sky);color:var(--blue);border-radius:999px;padding:2px 11px;font-size:13px;cursor:pointer;user-select:none}.chip.off{background:#fff;color:#8A99A8;border-color:#DCE3EA}
+.prog{height:6px;background:#E8EEF3;border-radius:99px;overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+
+/* Kit */
+.seg{display:inline-flex;background:#EEF2F6;border-radius:999px;padding:3px;gap:2px;margin-bottom:16px}
+.seg button{background:none;border:0;border-radius:999px;padding:6px 15px;cursor:pointer;color:var(--muted);font-weight:600;font-size:13.5px}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(10,37,64,.12)}
+.pane{display:none}.pane.show{display:block}
+.g{display:grid;grid-template-columns:200px 1fr 112px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #F0F3F6;font-size:13.5px}
+.g.h{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.mo,.tr{display:grid;grid-template-columns:repeat(12,1fr)}
+.mo span{text-align:center}
+.tr{height:20px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#F0F3F6 calc(100%/12 - 1px) calc(100%/12))}
+.bar{height:14px;border-radius:7px;align-self:center;background:#B7C4D1}.bar.curso{background:var(--accent)}.bar.ok{background:var(--ok)}
+.g select{padding:4px 8px;font-size:13px;border-radius:8px}
+.row3{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 130px;gap:10px;padding:9px 0;border-bottom:1px solid #F0F3F6;font-size:13.5px;align-items:center}
+.row3.h{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.bd{display:grid;grid-template-columns:1fr 100px 120px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #F0F3F6;font-size:13.5px;align-items:center}
+.bd.h{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.bd input{text-align:right;padding:5px 8px}
+.mt{height:7px;background:#E8EEF3;border-radius:99px;overflow:hidden}.mt i{display:block;height:100%;background:var(--ok)}
+.bd .r{text-align:right}
+
+/* Registro (panel lateral) */
+.drawer{position:absolute;top:0;right:0;bottom:0;width:340px;max-width:92%;background:#fff;box-shadow:-12px 0 30px rgba(10,37,64,.16);transform:translateX(105%);transition:transform .25s;z-index:20;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:16px}.drawer header button{background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+.dbody{padding:14px 18px;overflow:auto;flex:1}
+.dbody .sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+.le{display:flex;gap:10px;font-size:13.5px;padding:7px 0}
+.le i{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:none;background:#9DB0C3}.le.ia i{background:var(--ia)}.le.org i{background:var(--blue)}.le.sys i{background:var(--ok)}
+.le small{display:block;color:var(--muted);font-size:12px}
+.dfoot{padding:14px 18px;border-top:1px solid var(--line)}
+.veil{position:absolute;inset:0;background:rgba(10,37,64,.25);opacity:0;pointer-events:none;transition:.2s;z-index:19}.veil.on{opacity:1;pointer-events:auto}
+.done-msg{background:var(--ok-soft);color:#1F6B42;border-radius:14px;padding:12px 16px;margin-top:26px;text-align:center;font-size:14px;display:none}
+footer.f{text-align:center;color:var(--muted);font-size:12px;padding:14px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);background:var(--navy);color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  main{padding:22px 16px}header.top{padding:12px 16px}
+  .route{grid-template-columns:1fr;gap:18px}.route:before{left:29px;right:auto;top:30px;bottom:30px;border-top:0;border-left:2px dashed #C6D3E0}
+  .route li{display:grid;grid-template-columns:60px 1fr;text-align:left;column-gap:14px;padding:0}.route .node{margin:0;grid-row:1/5}
+  .route small{margin-top:2px}
+  .mini .route{grid-template-columns:repeat(4,1fr);gap:0}.mini .route:before{left:12.5%;right:12.5%;top:15px;bottom:auto;border-left:0;border-top:2px dashed #C6D3E0}
+  .mini li{display:block;text-align:center}.mini .node{margin:0 auto}
+  .chain{grid-template-columns:1fr}.chain div:not(:last-child):after{content:"⌄";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
+  .fr{grid-template-columns:1fr;gap:4px}
+  .g{grid-template-columns:1fr 100px}.g .tr,.g.h .mo{display:none}
+  .row3{grid-template-columns:1fr}.row3.h{display:none}
+  .bd{grid-template-columns:1fr 90px}.bd.h{display:none}.bd .mt,.bd .pc{display:none}
+  .hero h1{font-size:23px}.ind{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 3.5L17 12H6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5"/></symbol>
+</svg>
+
+<div class="tag"><b>MAQUETA</b>Datos ficticios · las respuestas de la IA están simuladas</div>
+<div class="browser">
+  <div class="chrome"><div class="dots"><i></i><i></i><i></i></div>
+    <div class="url"><svg class="ico" style="font-size:12px"><use href="#i-lock"/></svg><span><em>https://</em>d1n0000015roauai.my.salesforce-sites.com<b id="path">/toolkit</b></span></div></div>
+
+  <div class="site">
+    <header class="top">
+      <button class="logo" data-go="0"><span class="m">JDC</span><span><b>Toolkit</b><small>para organizaciones sociales</small></span></button>
+      <button class="reg" id="openReg"><svg class="ico"><use href="#i-list"/></svg>Registro <i id="regN">0</i></button>
+    </header>
+
+    <main>
+      <!-- Camino -->
+      <section class="view show" id="v0">
+        <div class="hero">
+          <h1>Un camino en cuatro pasos para diseñar y dar seguimiento a un programa</h1>
+          <p>La IA propone y pregunta. La organización decide. Todo queda documentado.</p>
+          <span class="chipline"><svg class="ico"><use href="#i-user"/></svg>Comunidad Ejemplo · programa “Acompañar”</span>
+        </div>
+        <div id="routeBig"></div>
+        <div class="cta"><button class="btn" id="go"></button></div>
+        <div class="done-msg" id="allDone">¡Camino completo! El expediente del programa está listo en el Registro.</div>
+        <div class="how">
+          <span><svg class="ico"><use href="#i-spark"/></svg>Asistido por IA (Claude)</span>
+          <span><svg class="ico"><use href="#i-check"/></svg>Cada borrador se valida</span>
+          <span><svg class="ico"><use href="#i-list"/></svg>Todo registrado</span>
+        </div>
+      </section>
+
+      <!-- Paso 1 -->
+      <section class="view" id="v1">
+        <div class="mini route-slot"></div>
+        <div class="step-h"><small>Paso 1</small><h2>Diagnóstico y teoría de cambio</h2><p>Se describe el problema, la IA profundiza con preguntas y arma el árbol de problemas y la teoría de cambio.</p></div>
+
+        <div class="blk" id="a1">
+          <label for="prob">¿Qué problema quiere abordar la organización?</label>
+          <textarea id="prob" rows="3">Muchas personas mayores de nuestra comunidad viven solas, con poco contacto social y sin acceso a las actividades que existen. Las organizaciones no logran llegar a quienes no salen de su casa.</textarea>
+          <div style="margin-top:12px"><button class="btn ia" id="ask"><svg class="ico"><use href="#i-spark"/></svg>Que la IA haga preguntas</button></div>
+          <div class="ai load" id="th1" hidden><span class="dt"><i></i><i></i><i></i></span>Claude está leyendo la descripción…</div>
+        </div>
+
+        <div class="blk" id="a2" hidden>
+          <div class="ai"><svg class="ico"><use href="#i-spark"/></svg><span>Para profundizar, tengo tres preguntas.</span></div>
+          <div class="qa"><span class="lbl">1. ¿Desde cuándo ocurre y a cuántas personas afecta?</span><textarea>Desde la pandemia. Unas 150 personas mayores de 70 años que viven solas.</textarea></div>
+          <div class="qa"><span class="lbl">2. ¿Qué se hace hoy para enfrentarlo?</span><textarea>Un club de jubilados y visitas ocasionales, pero solo llegan a quienes pueden desplazarse.</textarea></div>
+          <div class="qa"><span class="lbl">3. ¿Qué cambio quieren ver en 2 o 3 años?</span><textarea>Que tengan contacto regular, se sientan acompañadas y participen de la comunidad.</textarea></div>
+          <div style="margin-top:14px"><button class="btn ia" id="mkTree"><svg class="ico"><use href="#i-spark"/></svg>Armar el árbol de problemas</button></div>
+          <div class="ai load" id="th2" hidden><span class="dt"><i></i><i></i><i></i></span>Claude está ordenando causas y efectos…</div>
+        </div>
+
+        <div class="blk" id="a3" hidden>
+          <span class="lbl">Árbol de problemas <span class="pill">Borrador IA</span></span>
+          <div class="tree">
+            <div class="cap">Efectos</div>
+            <div class="lvl"><div class="n" contenteditable="true">Deterioro de la salud física y emocional</div><div class="n" contenteditable="true">Pérdida de lazos con la comunidad</div></div>
+            <div class="ar">▲</div>
+            <div class="lvl"><div class="n c" contenteditable="true">Personas mayores en situación de aislamiento y sin acceso a servicios comunitarios</div></div>
+            <div class="ar">▲</div>
+            <div class="cap">Causas</div>
+            <div class="lvl"><div class="n k" contenteditable="true">Sin mapeo de quienes viven solas</div><div class="n k" contenteditable="true">Oferta en un solo lugar y horario</div><div class="n k" contenteditable="true">Pocos voluntarios formados</div></div>
+          </div>
+          <div style="margin-top:14px"><button class="btn ia" id="mkToc"><svg class="ico"><use href="#i-spark"/></svg>Armar la teoría de cambio</button></div>
+          <div class="ai load" id="th3" hidden><span class="dt"><i></i><i></i><i></i></span>Claude está armando la teoría de cambio…</div>
+        </div>
+
+        <div class="blk" id="a4" hidden>
+          <span class="lbl">Teoría de cambio <span class="pill" id="b1">Borrador IA</span></span>
+          <div class="chain">
+            <div><b>Actividades</b><span contenteditable="true">Mapeo, visitas y encuentros semanales</span></div>
+            <div><b>Productos</b><span contenteditable="true">120 personas contactadas, 25 voluntarios formados</span></div>
+            <div class="f"><b>Resultado</b><span contenteditable="true">Disminuye el aislamiento de las personas mayores</span></div>
+            <div><b>Impacto</b><span contenteditable="true">Comunidad más inclusiva y con mejor calidad de vida</span></div>
+          </div>
+          <p class="note">Supuestos: financiamiento por 24 meses · las familias autorizan las visitas.</p>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn out" id="val1"><svg class="ico"><use href="#i-check"/></svg>Validar</button><button class="btn ghost" id="dl1">Descargar documento</button></div>
+        </div>
+        <div class="nav"><button class="btn ghost" data-go="0">← Volver al camino</button><button class="btn" data-next="1" id="nx1" hidden>Seguir con Indicadores →</button></div>
+      </section>
+
+      <!-- Paso 2 -->
+      <section class="view" id="v2">
+        <div class="mini route-slot"></div>
+        <div class="step-h"><small>Paso 2</small><h2>Indicadores</h2><p>La IA propone un indicador por cada resultado. Lo que todavía no se midió queda como “por relevar”.</p></div>
+        <div id="inds"></div>
+        <div class="nav"><button class="btn ghost" data-go="1">← Paso 1</button><button class="btn" data-next="2">Seguir con la Ficha →</button></div>
+      </section>
+
+      <!-- Paso 3 -->
+      <section class="view" id="v3">
+        <div class="mini route-slot"></div>
+        <div class="step-h"><small>Paso 3</small><h2>Ficha de diseño del programa</h2><p>La IA completa lo que puede deducir y le pregunta a la organización lo que no sabe.</p></div>
+        <div style="font-size:13px;color:var(--muted)"><b id="fp" style="color:var(--blue)">6 de 9</b> campos completos</div>
+        <div class="prog"><i id="fb" style="width:67%"></i></div>
+        <div id="ficha"></div>
+        <div class="nav"><button class="btn ghost" data-go="2">← Paso 2</button><button class="btn" data-next="3">Seguir con la Ejecución →</button></div>
+      </section>
+
+      <!-- Paso 4 -->
+      <section class="view" id="v4">
+        <div class="mini route-slot"></div>
+        <div class="step-h"><small>Paso 4</small><h2>Kit de ejecución</h2><p>Plan operativo, instrumentos de monitoreo y presupuesto, a partir de la ficha y los indicadores.</p></div>
+        <div class="seg" id="seg"><button class="on" data-p="p1">Plan operativo</button><button data-p="p2">Monitoreo</button><button data-p="p3">Presupuesto</button></div>
+        <div class="pane show" id="p1"><div id="gantt"></div></div>
+        <div class="pane" id="p2">
+          <div class="row3 h"><div>Indicador</div><div>Instrumento</div><div>Responsable</div><div>Estado</div></div>
+          <div class="row3"><div>Participación regular</div><div>Planilla de asistencia</div><div>Facilitadores</div><div><select class="isel"><option>Diseñado</option><option selected>En uso</option><option>Pendiente</option></select></div></div>
+          <div class="row3"><div>Aislamiento social</div><div>Encuesta de entrada y salida</div><div>Equipo de evaluación</div><div><select class="isel"><option selected>Diseñado</option><option>En uso</option><option>Pendiente</option></select></div></div>
+          <div class="row3"><div>Permanencia de voluntarios</div><div>Registro de voluntariado</div><div>Coordinación</div><div><select class="isel"><option>Diseñado</option><option>En uso</option><option selected>Pendiente</option></select></div></div>
+        </div>
+        <div class="pane" id="p3"><div id="bud"></div></div>
+        <div class="nav"><button class="btn ghost" data-go="3">← Paso 3</button><button class="btn" id="finish"><svg class="ico"><use href="#i-check"/></svg>Terminar el camino</button></div>
+      </section>
+    </main>
+    <footer class="f">Con tecnología de Claude (Anthropic) · Los datos se guardarían en el Salesforce de JDC</footer>
+
+    <div class="veil" id="veil"></div>
+    <aside class="drawer" id="drawer">
+      <header><h3>Registro del programa</h3><button id="closeReg" aria-label="Cerrar">×</button></header>
+      <div class="dbody"><p class="sub">Cada pregunta de la IA, cada respuesta y cada validación queda guardada con fecha.</p><div id="log"></div></div>
+      <div class="dfoot"><button class="btn out" id="exp" style="width:100%;justify-content:center">Exportar expediente</button></div>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var STEPS=[
+    {ic:'search',t:'Diagnóstico',d:'Entender el problema y el cambio que se busca.',p:'/diagnostico'},
+    {ic:'target',t:'Indicadores',d:'Definir cómo se va a medir el cambio.',p:'/indicadores'},
+    {ic:'doc',t:'Ficha del programa',d:'Ordenar el diseño del programa en una ficha.',p:'/ficha-programa'},
+    {ic:'flag',t:'Ejecución',d:'Planificar, monitorear y controlar el presupuesto.',p:'/kit-ejecucion'}
+  ];
+  var done=[false,false,false,false], started=[false,false,false,false], LOG=[], cur=0;
+  function ic(n){return '<svg class="ico"><use href="#i-'+n+'"/></svg>'}
+  function nowIdx(){var i=done.indexOf(false);return i<0?-1:i}
+
+  /* ---------- Camino ---------- */
+  function routeHTML(big){
+    var n=nowIdx();
+    return '<ol class="route">'+STEPS.map(function(s,i){
+      var cls=done[i]?'done':(i===n?'now':'');
+      var st=done[i]?'Completo':(started[i]?'En curso':(i===n?'Siguiente':'Pendiente'));
+      return '<li class="'+cls+'" data-go="'+(i+1)+'"><span class="node">'+ic(done[i]?'check':s.ic)+'</span><small>Paso '+(i+1)+'</small><h3>'+s.t+'</h3>'+(big?'<p>'+s.d+'</p><span class="st">'+st+'</span>':'')+'</li>';
+    }).join('')+'</ol>';
+  }
+  function renderRoutes(){
+    $('#routeBig').innerHTML=routeHTML(true);
+    $$('.route-slot').forEach(function(e){e.innerHTML=routeHTML(false)});
+    var n=nowIdx(), b=$('#go');
+    if(n<0){b.style.display='none';$('#allDone').style.display='block'}
+    else{b.style.display='';$('#allDone').style.display='none';
+      var started0=started.some(Boolean)||done.some(Boolean);
+      b.innerHTML=(started0?'Continuar con el paso '+(n+1):'Empezar el camino')+' →';b.dataset.go=n+1}
+  }
+
+  /* ---------- Navegación ---------- */
+  function go(v){
+    v=+v; $$('.view').forEach(function(s){s.classList.remove('show')}); $('#v'+v).classList.add('show');
+    $('#path').textContent='/toolkit'+(v?STEPS[v-1].p:''); if(v) started[v-1]=true;
+    renderRoutes(); var t=$('.browser').getBoundingClientRect().top+window.pageYOffset-10; window.scrollTo({top:Math.max(0,t),behavior:'smooth'});
+    if(v===2&&!go.t2){go.t2=1;log(2,'ia','Claude propuso 3 indicadores a partir de la teoría de cambio (borrador)')}
+    if(v===3&&!go.t3){go.t3=1;log(3,'ia','Claude completó 6 de 9 campos de la ficha y dejó 3 preguntas')}
+    if(v===4&&!go.t4){go.t4=1;log(4,'ia','Claude propuso plan operativo, instrumentos y presupuesto (borrador)')}
+  }
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('[data-go]'); if(g){go(g.getAttribute('data-go'));return}
+    var n=e.target.closest('[data-next]'); if(n){var i=+n.getAttribute('data-next'); done[i-1]=true; log(i,'sys','Paso '+i+' marcado como completo',true); go(i+1)}
+  });
+
+  /* ---------- Registro ---------- */
+  var NAMES=['','Diagnóstico','Indicadores','Ficha','Ejecución'];
+  function fmt(ts){var d=new Date(ts),n=new Date(),h=d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
+    return (d.toDateString()===n.toDateString()?'Hoy':(new Date(n-864e5).toDateString()===d.toDateString()?'Ayer':d.toLocaleDateString('es',{day:'numeric',month:'short'})))+' · '+h}
+  var WHO={ia:'IA (Claude)',org:'Organización',sys:'Sistema'};
+  function renderLog(){
+    $('#regN').textContent=LOG.length;
+    $('#log').innerHTML=LOG.map(function(e){return '<div class="le '+e.k+'"><i></i><div>'+e.x+'<small>'+WHO[e.k]+' · '+fmt(e.t)+' · '+NAMES[e.s]+'</small></div></div>'}).join('');
+  }
+  var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1500)}
+  function log(s,k,x,q){LOG.unshift({t:Date.now(),s:s,k:k,x:x});renderLog();if(!q)toast('Guardado en el expediente')}
+  (function seed(){var n=Date.now();[[-1500,'ia','Claude propuso un árbol de problemas (borrador)'],[-1520,'org','La organización respondió las 3 preguntas'],[-1555,'ia','Claude hizo 3 preguntas de profundización'],[-1560,'org','La organización describió el problema']].forEach(function(e){LOG.push({t:n+e[0]*6e4,s:1,k:e[1],x:e[2]})})})();
+  function drawer(on){$('#drawer').classList.toggle('on',on);$('#veil').classList.toggle('on',on)}
+  $('#openReg').onclick=function(){drawer(true)};$('#closeReg').onclick=$('#veil').onclick=function(){drawer(false)};
+
+  function dl(name,body){var b=new Blob(['﻿<html><head><meta charset="utf-8"></head><body style="font-family:Calibri,Arial">'+body+'</body></html>'],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
+  function think(id,ms){return new Promise(function(r){var e=$(id);e.hidden=false;setTimeout(function(){e.hidden=true;r()},ms)})}
+  $('#exp').onclick=function(){dl('expediente-del-programa.doc','<h1>Expediente del programa</h1><p>Comunidad Ejemplo (datos ficticios)</p><table border="1" cellpadding="4"><tr><th>Fecha</th><th>Quién</th><th>Paso</th><th>Movimiento</th></tr>'+LOG.slice().reverse().map(function(e){return '<tr><td>'+fmt(e.t)+'</td><td>'+WHO[e.k]+'</td><td>'+NAMES[e.s]+'</td><td>'+e.x+'</td></tr>'}).join('')+'</table>');toast('Expediente exportado')};
+
+  /* ---------- Paso 1 ---------- */
+  $('#ask').onclick=function(){var b=this;b.disabled=true;log(1,'org','La organización describió el problema',true);think('#th1',1000).then(function(){b.hidden=true;$('#a2').hidden=false;log(1,'ia','Claude hizo 3 preguntas de profundización')})};
+  $('#mkTree').onclick=function(){var b=this;b.disabled=true;log(1,'org','La organización respondió las 3 preguntas',true);think('#th2',1100).then(function(){b.hidden=true;$('#a3').hidden=false;log(1,'ia','Claude propuso un árbol de problemas (borrador)')})};
+  $('#mkToc').onclick=function(){var b=this;b.disabled=true;log(1,'org','La organización revisó el árbol de problemas',true);think('#th3',1100).then(function(){b.hidden=true;$('#a4').hidden=false;log(1,'ia','Claude propuso una teoría de cambio (borrador)')})};
+  $('#val1').onclick=function(){var b=$('#b1');b.className='pill ok';b.textContent='Validada';this.disabled=true;$('#nx1').hidden=false;log(1,'org','La organización validó la teoría de cambio (versión 1)')};
+  $('#dl1').onclick=function(){dl('teoria-de-cambio.doc','<h1>Teoría de cambio</h1>'+$$('.chain div').map(function(d){return '<h3>'+d.querySelector('b').textContent+'</h3><p>'+d.querySelector('span').textContent+'</p>'}).join(''));log(1,'sys','Se descargó la teoría de cambio')};
+
+  /* ---------- Paso 2 ---------- */
+  var INDS=[
+    ['Las personas mayores participan regularmente','% que asiste al menos a 2 actividades por mes',['Mensual','Planilla de asistencia','Meta 60 %'],'(Personas con 2 o más asistencias ÷ personas inscriptas) × 100','pend'],
+    ['Disminuye el aislamiento social','Puntaje promedio en una escala de soledad',['Semestral','Encuesta de entrada y salida','Meta −20 %'],'Promedio de salida − promedio de entrada','pend'],
+    ['La red de voluntarios sostiene el acompañamiento','% de voluntarios formados activos a los 6 meses',['Trimestral','Registro de voluntariado','Meta 25'],'(Activos a los 6 meses ÷ formados) × 100','12 voluntarios']
+  ];
+  function indsRender(){
+    $('#inds').innerHTML=INDS.map(function(r,i){
+      return '<div class="ind" data-i="'+i+'"><div class="tx"><small>'+r[0]+'</small><h3 contenteditable="true">'+r[1]+'</h3><div class="meta">'+r[2].map(function(m){return '<span>'+m+'</span>'}).join('')+'</div><button class="lnk">Ver fórmula y línea de base</button><div class="more"><p><b>Fórmula:</b> '+r[3]+'</p><p><b>Línea de base:</b> '+(r[4]==='pend'?'<span class="bl">Por relevar</span> · la IA no la estima':r[4])+'</p></div></div><button class="btn out vb">Validar</button></div>';
+    }).join('');
+    $$('#inds .lnk').forEach(function(l){l.onclick=function(){var m=l.nextElementSibling;m.classList.toggle('on')}});
+    $$('#inds .vb').forEach(function(b){b.onclick=function(){var c=b.closest('.ind'),on=!c.classList.contains('valid');c.classList.toggle('valid',on);b.innerHTML=on?ic('check')+'Validado':'Validar';log(2,'org',(on?'La organización validó':'La organización reabrió')+' el indicador “'+INDS[+c.dataset.i][1]+'”')}});
+  }
+
+  /* ---------- Paso 3 ---------- */
+  var F=[
+    ['Objetivos','Reducir el aislamiento social de las personas mayores mediante acompañamiento voluntario y actividades cerca de su domicilio.'],
+    ['Población','Personas de 70 años o más que viven solas o con poco contacto social.'],
+    ['Zona',null,'¿En qué barrios o localidades va a trabajar el programa?'],
+    ['Enfoques','chips'],
+    ['Resultados y metas','120 personas contactadas; 60 % participa 2 veces por mes; 25 voluntarios activos a los 12 meses.'],
+    ['Actividades','Mapeo y visitas domiciliarias; encuentros semanales; formación de voluntarios.'],
+    ['Aliados',null,'¿Con qué organizaciones, municipio o centros de salud cuentan ya?'],
+    ['Recursos','Equipo coordinador, espacios comunitarios, voluntarios y materiales de formación.'],
+    ['Presupuesto',null,'¿Cuál es el presupuesto total y por rubro? No puedo estimarlo sin datos de costos.']
+  ], fdone=0;
+  function fichaRender(){
+    var CH=['Comunitario','Derechos','Intergeneracional','Género'];
+    $('#ficha').innerHTML=F.map(function(f,i){
+      if(f[2]) return '<div class="fr ask" data-i="'+i+'"><b>'+f[0]+'</b><div><div class="qt">'+ic('spark')+' '+f[2]+'</div><input type="text" placeholder="Respuesta de la organización…"></div></div>';
+      if(f[1]==='chips') return '<div class="fr"><b>'+f[0]+'</b><div class="chips">'+CH.map(function(c,j){return '<span class="chip'+(j>2?' off':'')+'">'+c+'</span>'}).join('')+'</div></div>';
+      return '<div class="fr"><b>'+f[0]+'</b><div class="v" contenteditable="true">'+f[1]+'</div></div>';
+    }).join('');
+    $$('#ficha .chip').forEach(function(c){c.onclick=function(){c.classList.toggle('off');log(3,'org','La organización ajustó los enfoques',true)}});
+    $$('#ficha .ask input').forEach(function(inp){inp.addEventListener('change',function(){
+      var row=inp.closest('.fr'); if(inp.value.trim()&&!row.dataset.ok){row.dataset.ok=1;fdone++;row.className='fr';row.querySelector('.qt').remove();inp.replaceWith(Object.assign(document.createElement('div'),{className:'v',contentEditable:'true',textContent:inp.value}));
+        var tot=6+fdone;$('#fp').textContent=tot+' de 9';$('#fb').style.width=Math.round(tot/9*100)+'%';log(3,'org','La organización respondió: '+F[+row.dataset.i][0])}
+    })});
+  }
+
+  /* ---------- Paso 4 ---------- */
+  var T=[['Mapeo de personas mayores',1,2,'curso'],['Línea de base',2,2,'curso'],['Formación de voluntarios',3,2,'pend'],['Encuentros semanales',4,9,'pend'],['Evaluación intermedia',7,1,'pend']];
+  var L={pend:'Pendiente',curso:'En curso',ok:'Completada'};
+  function gRender(){
+    $('#gantt').innerHTML='<div class="g h"><div>Tarea</div><div class="mo">'+'E F M A M J J A S O N D'.split(' ').map(function(m){return '<span>'+m+'</span>'}).join('')+'</div><div>Estado</div></div>'+
+    T.map(function(t,i){return '<div class="g"><div>'+t[0]+'</div><div class="tr"><div class="bar '+t[3]+'" style="grid-column:'+t[1]+' / span '+t[2]+'"></div></div><select data-i="'+i+'">'+['pend','curso','ok'].map(function(k){return '<option value="'+k+'"'+(k===t[3]?' selected':'')+'>'+L[k]+'</option>'}).join('')+'</select></div>'}).join('');
+    $$('#gantt select').forEach(function(s){s.onchange=function(){var t=T[+s.dataset.i];t[3]=s.value;gRender();log(4,'org','Tarea “'+t[0]+'”: '+L[t[3]])}});
+  }
+  var B=[['Coordinación',24000,6000],['Voluntariado y formación',8000,1200],['Encuentros y logística',12000,2500],['Evaluación',5000,0]];
+  function usd(n){return 'USD '+n.toLocaleString('es')}
+  function bRender(){
+    $('#bud').innerHTML='<div class="bd h"><div>Rubro</div><div class="r">Previsto</div><div class="r">Ejecutado</div><div>Avance</div></div>'+B.map(function(r,i){return '<div class="bd"><div>'+r[0]+'</div><div class="r">'+usd(r[1])+'</div><div><input type="text" inputmode="numeric" data-i="'+i+'" value="'+r[2]+'"></div><div><div class="mt"><i></i></div><small class="pc" style="color:var(--muted)"></small></div></div>'}).join('');
+    function calc(){$$('#bud .bd:not(.h)').forEach(function(row,i){var p=Math.round(B[i][2]/B[i][1]*100);row.querySelector('.mt i').style.width=Math.min(100,p)+'%';row.querySelector('.pc').textContent=p+' %'})}
+    $$('#bud input').forEach(function(inp){inp.oninput=function(){B[+inp.dataset.i][2]=parseInt(inp.value.replace(/\D/g,''),10)||0;calc()};inp.onchange=function(){log(4,'org','La organización actualizó la ejecución de “'+B[+inp.dataset.i][0]+'”',true)}});
+    calc();
+  }
+  $$('#seg button').forEach(function(b){b.onclick=function(){$$('#seg button').forEach(function(x){x.classList.toggle('on',x===b)});$$('.pane').forEach(function(p){p.classList.remove('show')});$('#'+b.dataset.p).classList.add('show')}});
+  $$('.isel').forEach(function(s){s.onchange=function(){log(4,'org','Un instrumento pasó a estado: '+s.value)}});
+  $('#finish').onclick=function(){done[3]=true;log(4,'sys','Camino completo: expediente listo');go(0)};
+
+  /* ---------- Inicio ---------- */
+  indsRender();fichaRender();gRender();bRender();renderLog();renderRoutes();
+})();
+</script>
+</body>
+</html>
